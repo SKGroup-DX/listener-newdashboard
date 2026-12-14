@@ -732,11 +732,12 @@ function doPost(e) {
 //    - 時間ベースのトリガーのタイプ: 分ベースのタイマー
 //    - 時間の間隔: 5分おき
 // 5. 保存（Googleアカウント認証が求められたら許可）
+// 修正: 以前はスプレッドシートを開いていたが、Google側の一時障害で
+// openById が長時間止まり「server error」通知メールが届く原因になっていた。
+// コールドスタート防止はスクリプトが実行されるだけで効果があるため、
+// 外部サービスを呼ばない最小限の処理にする。
 function keepAlive() {
   try {
-    const ss = SpreadsheetApp.openById(SPREADSHEET_ID);
-    const sheet = ss.getSheetByName(SHEET.PLAYERS);
-    if (sheet) sheet.getRange("A1").getValue();
     Logger.log("keepAlive OK: " + new Date().toISOString());
   } catch(e) {
     Logger.log("keepAlive Error: " + e.message);
